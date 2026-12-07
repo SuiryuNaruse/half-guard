@@ -482,15 +482,30 @@ function resolve(m,lead,form,last){
 
 let side='top',phase='setup',playerHand=[],enemyHand=[],chosen=null,cpuChoice=null,m=null,reels=[],lead='',form='',last='',stageNum=0,strip=[],raf=0,spinStart=0,offset=0,token=0,locked=false,audio=null,sound=true,round=0,state=fresh(),reward=[],result=null,turnLimit=12;
 const root=document.getElementById('app');
-let bgmOn=true,bgmVolume=.35,bgmBuffer=null,bgmSource=null,bgmGain=null,bgmWant=false,bgmLoad=null,bgmGeneration=0,bgmStatus='未再生';
+let bgmOn=true,bgmVolume=.35,bgmBuffer=null,bgmIntro=null,bgmSource=null,bgmIntroSource=null,bgmGain=null,bgmWant=false,bgmLoad=null,bgmGeneration=0,bgmStatus='未再生';
 try{bgmOn=localStorage.getItem('hg-bgm-on')!=='0';const v=localStorage.getItem('hg-bgm-volume');if(v!==null&&Number.isFinite(+v))bgmVolume=clamp(+v,0,1)}catch(e){}
 function bgmUI(){const b=root.querySelector('#bgm'),v=root.querySelector('#bgm-status');if(b)b.textContent='BGM '+(bgmOn?'ON':'OFF');if(v)v.textContent=bgmStatus}
 function bgmContext(){if(!audio)audio=new (window.AudioContext||window.webkitAudioContext)();if(audio.state!=='running')audio.resume().catch(()=>{});return audio}
-function bgmStop(fade=true){bgmWant=false;const src=bgmSource,g=bgmGain;bgmSource=null;bgmGain=null;if(src&&g&&audio){const t=audio.currentTime;try{g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);if(fade){g.gain.linearRampToValueAtTime(0,t+.7);src.stop(t+.72)}else src.stop(t)}catch(e){}}bgmStatus=bgmOn?'待機中':'OFF';bgmUI()}
+function bgmStop(fade=true){
+ bgmWant=false;const sources=[bgmIntroSource,bgmSource].filter(Boolean),g=bgmGain;bgmIntroSource=null;bgmSource=null;bgmGain=null;
+ if(sources.length&&g&&audio){const t=audio.currentTime,at=t+(fade?.72:0);try{g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);if(fade)g.gain.linearRampToValueAtTime(0,t+.7)}catch(e){}for(const src of sources){try{src.stop(at)}catch(e){}}}
+ bgmStatus=bgmOn?'待機中':'OFF';bgmUI()
+}
 let bgmBytes=null;
-function warmBgm(){if(!bgmBytes)bgmBytes=fetch('./assets/battle-loop.m4a.b64?v=20261207-courtside').then(r=>{if(!r.ok)throw Error('missing audio');return r.text()}).then(encoded=>{const raw=atob(encoded.trim()),bytes=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);return bytes.buffer}).catch(e=>{bgmBytes=null;throw e});return bgmBytes}
-function bgmPlayBuffer(){if(!bgmWant||!bgmOn||!bgmBuffer||bgmSource||!audio||(phase==='result'&&state.end))return;const src=audio.createBufferSource(),g=audio.createGain();src.buffer=bgmBuffer;src.loop=true;src.loopStart=0;src.loopEnd=bgmBuffer.duration;const t=audio.currentTime;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(bgmVolume,t+.045);src.connect(g);g.connect(audio.destination);src.start(t,0);bgmSource=src;bgmGain=g;src.onended=()=>{src.disconnect();g.disconnect()};bgmStatus='再生中';bgmUI()}
-function bgmStart(){if(!bgmOn||(phase==='result'&&state.end))return;bgmWant=true;try{const ctx=bgmContext();if(bgmBuffer){bgmPlayBuffer();return}if(bgmLoad)return;const gen=++bgmGeneration;bgmStatus='読み込み中';bgmUI();bgmLoad=warmBgm().then(data=>ctx.decodeAudioData(data.slice(0))).then(buf=>{if(gen!==bgmGeneration)return;bgmBuffer=buf;bgmStatus='準備完了';bgmPlayBuffer();bgmUI()}).catch(()=>{if(gen!==bgmGeneration)return;bgmStatus='BGMを読み込めません（再試行してください）';bgmUI()}).finally(()=>{if(gen===bgmGeneration)bgmLoad=null})}catch(e){bgmStatus='音声を開始できません';bgmUI()}}
+function fetchAudioBytes(path){return fetch(path).then(r=>{if(!r.ok)throw Error('missing audio');return r.text()}).then(encoded=>{const raw=atob(encoded.replace(/\s/g,'')),bytes=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);return bytes.buffer})}
+function warmBgm(){if(!bgmBytes)bgmBytes=Promise.all([fetchAudioBytes('./assets/battle-intro.m4a.b64?v=20261207-opening'),fetchAudioBytes('./assets/battle-loop.m4a.b64?v=20261207-courtside')]).catch(e=>{bgmBytes=null;throw e});return bgmBytes}
+function bgmPlayBuffer(){
+ if(!bgmWant||!bgmOn||!bgmBuffer||!bgmIntro||bgmSource||!audio||(phase==='result'&&state.end))return;
+ const intro=audio.createBufferSource(),loop=audio.createBufferSource(),g=audio.createGain();
+ intro.buffer=bgmIntro;intro.loop=false;loop.buffer=bgmBuffer;loop.loop=true;loop.loopStart=0;loop.loopEnd=bgmBuffer.duration;
+ const t=audio.currentTime+.015;g.gain.setValueAtTime(bgmVolume,t);intro.connect(g);loop.connect(g);g.connect(audio.destination);
+ // Start the original drum hit at offset zero, then schedule the existing musical loop without waiting for a JS callback.
+ intro.start(t,0);loop.start(t+bgmIntro.duration,0);bgmIntroSource=intro;bgmSource=loop;bgmGain=g;
+ intro.onended=()=>{intro.disconnect();if(bgmIntroSource===intro)bgmIntroSource=null};
+ loop.onended=()=>{loop.disconnect();g.disconnect();if(bgmSource===loop){bgmSource=null;bgmGain=null}};
+ bgmStatus='再生中';bgmUI()
+}
+function bgmStart(){if(!bgmOn||(phase==='result'&&state.end))return;bgmWant=true;try{const ctx=bgmContext();if(bgmBuffer&&bgmIntro){bgmPlayBuffer();return}if(bgmLoad)return;const gen=++bgmGeneration;bgmStatus='読み込み中';bgmUI();bgmLoad=warmBgm().then(parts=>Promise.all(parts.map(data=>ctx.decodeAudioData(data.slice(0))))).then(([intro,loop])=>{if(gen!==bgmGeneration)return;bgmIntro=intro;bgmBuffer=loop;bgmStatus='準備完了';bgmPlayBuffer();bgmUI()}).catch(()=>{if(gen!==bgmGeneration)return;bgmStatus='BGMを読み込めません（再試行してください）';bgmUI()}).finally(()=>{if(gen===bgmGeneration)bgmLoad=null})}catch(e){bgmStatus='音声を開始できません';bgmUI()}}
 function bgmToggle(){bgmOn=!bgmOn;try{localStorage.setItem('hg-bgm-on',bgmOn?'1':'0')}catch(e){}if(bgmOn)bgmStart();else bgmStop(false);bgmUI()}
 function bgmSetVolume(v){bgmVolume=clamp(Number(v),0,1);if(bgmGain&&audio)bgmGain.gain.setTargetAtTime(bgmVolume,audio.currentTime,.03);try{localStorage.setItem('hg-bgm-volume',String(bgmVolume))}catch(e){}}
 
