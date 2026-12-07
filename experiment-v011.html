@@ -1,0 +1,560 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111821"><title>HALF GUARD v0.1.1</title><style>
+*{box-sizing:border-box}html{color-scheme:dark}body{margin:0;background:#111821;color:#edf1f6;font:14px system-ui,-apple-system,sans-serif}main{max-width:680px;margin:auto;padding:14px 14px calc(22px + env(safe-area-inset-bottom));min-height:100dvh}h1,h2,p{margin:0}button,a{font:inherit}button{touch-action:manipulation;cursor:pointer;color:inherit;background:#222d39;border:1px solid #485565;border-radius:6px;padding:10px}button:disabled{cursor:default;opacity:.6}button:focus-visible,a:focus-visible{outline:2px solid #e9e4d9;outline-offset:3px}a{color:#a6c9ef}.muted,small{color:#a9b6c5;font-size:12px}.top{color:#92bdf1}.bottom{color:#f0ede4}.both{color:#d9d1a0}.neutral{color:#c5cbd5}.barhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}.barhead h1{font-size:21px;font-style:italic;letter-spacing:.04em;line-height:1}.barhead button{font-size:12px;padding:7px}.barhead small{display:block;margin-top:4px}.pose-viewer{position:relative;height:clamp(134px,27vw,220px);overflow:hidden;border-radius:6px;background:#26323d;touch-action:none}.pose-viewer canvas{display:block;width:100%;height:100%;touch-action:none}.pose-viewer small{position:absolute;right:8px;bottom:8px;background:#111821d9;padding:3px 6px;border-radius:3px;font-size:10px;pointer-events:none}.arena{padding:0;margin-bottom:10px;background:#26323d;border-radius:6px;overflow:hidden}.arena b{display:block;padding:8px 12px;font-weight:600;font-size:14px;background:#202b35}.intro{line-height:1.6;margin:16px 0 14px}.start-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.start-actions button{min-height:78px;text-align:left}.start-actions b{display:block;font-size:20px;margin-bottom:5px}.start-actions small{display:block}.section-label{display:flex;align-items:baseline;justify-content:space-between;margin:13px 0 6px;font-size:14px;font-weight:650}.section-label small{font-weight:400}.enemy-hand{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.mini{border:1px solid #3c4957;background:#1c2631;border-radius:4px;min-height:71px;padding:7px 4px;display:flex;flex-direction:column;justify-content:space-between;gap:4px;text-align:center;font-size:10px;line-height:1.3;overflow-wrap:anywhere;position:relative}.mini strong{font-size:16px;font-variant-numeric:tabular-nums}.hand{display:grid;grid-template-columns:1fr 1fr;gap:6px}.hand .move:last-child:nth-child(odd){grid-column:1/-1}.move{display:flex;gap:6px;text-align:left;align-items:center;min-height:76px;padding:8px 9px;background:#1c2631;border-color:#465362;position:relative;overflow:hidden;transition:transform .25s,opacity .25s}.move .pow{flex:0 0 26px;text-align:center;align-self:flex-start;border-right:1px solid #405061;padding-right:6px}.pow b{display:block;font-size:21px;line-height:1.1;font-variant-numeric:tabular-nums}.pow small{font-size:9px}.move .copy{min-width:0;flex:1}.move .copy b{font-size:13px;line-height:1.3;display:block}.move .copy small{display:block;line-height:1.3;font-size:10px;margin-top:4px}.move .matchup{font-size:11px;color:#bdc9d7;margin-top:4px}.move.chosen,.mini.chosen{outline:2px solid #e7dfc9;outline-offset:-2px;background:#303b47}.chosen:after{content:'決めた！';position:absolute;right:4px;top:3px;font-size:10px;font-weight:800;background:#e9e4d9;color:#111821;padding:2px 4px;border-radius:2px}.hand .chosen .copy{padding-top:10px}.mini.chosen{padding-top:17px}.discard{animation:discard .32s ease-in forwards;pointer-events:none}@keyframes discard{to{transform:translateX(55px);opacity:0}}.hand .discard:nth-child(odd){animation-name:discardleft}@keyframes discardleft{to{transform:translateX(-55px);opacity:0}}.explain{font-size:11px;line-height:1.5;color:#aab6c3;margin:9px 0}.duel{display:grid;grid-template-columns:1fr 32px 1fr;gap:6px;align-items:center;margin:6px 0 10px}.duel .face{min-height:78px;padding:10px;border:1px solid #475563;border-radius:5px;background:#202b36}.duel .face strong{display:block;font-size:16px;margin:5px 0}.duel .face small{display:block}.vs{text-align:center;color:#98a5b3;font-size:12px}.stage{min-height:205px;background:#202c38;border-radius:6px;border:1px solid #3d4b59;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:12px;position:relative;isolation:isolate;text-align:center}.stage.cutin{animation:enter .23s ease-out;border-left:4px solid #a5bfd9}.stage.cutin:before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(-24deg,transparent 0 42px,#ffffff08 42px 43px);z-index:-1}@keyframes enter{from{transform:translateX(-20px);opacity:.3}to{transform:none;opacity:1}}.big{font-size:clamp(28px,7vw,44px);line-height:1.2;font-weight:800;letter-spacing:.02em;margin:8px 0;overflow-wrap:anywhere}.stage p{line-height:1.5;max-width:95%;font-size:13px}.stage h2{font-size:14px;font-weight:500}.stage .impact{font-size:clamp(28px,8vw,52px);font-weight:850;font-style:italic;letter-spacing:.05em}.primary{display:block;width:100%;background:#eae5da;color:#17212a;font-size:17px;font-weight:750;padding:13px;border:0;border-radius:5px;min-height:48px;margin-top:10px}.reel{height:132px;width:min(100%,420px);position:relative;overflow:hidden;border:1px solid #586575;background:#141d27;margin-top:9px;border-radius:4px}.strip{position:absolute;left:0;right:0;top:0;will-change:transform}.cell{height:44px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;border-bottom:1px solid #35414d;background:#202b37}.cell.top{background:#243e59}.cell.bottom{background:#333a3e}.cell.both{background:#3d3f37}.target{position:absolute;left:0;right:0;top:44px;height:44px;border:2px solid #e9dfc9;pointer-events:none}.history{display:flex;gap:6px;margin:9px 0}.history div{flex:1;min-width:0;border-top:1px solid #44515f;padding:7px 3px;text-align:center;font-size:12px}.history small{display:block;margin-bottom:5px;font-size:10px}.history b{font-size:12px}.result-stage{border-top:4px solid #aebbc7}.result-stage.win{border-color:#92bdf1}.result-stage.loss{border-color:#d7998c}.result-stage .big{font-size:clamp(28px,7vw,43px)}.result-stage .verdict{font-size:20px;font-weight:700}.links{margin-top:18px;display:flex;justify-content:space-between;gap:10px;align-items:center;color:#aab6c3;font-size:11px}.links button{font-size:11px;padding:6px 8px}.links a{font-size:11px}.soundline{display:flex;align-items:center;gap:6px;margin-top:10px}.soundline small{font-size:10px}.soundline button{font-size:11px;padding:5px 8px}.debug{padding:10px;color:#ffc6b4}.info{margin-top:10px;font-size:12px;color:#b8c3d0;line-height:1.5}.info summary{cursor:pointer;color:#d5dce4}.info p{margin:7px 0}.reel-button{touch-action:manipulation}.screen-reader{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@media(prefers-reduced-motion:reduce){.discard,.stage.cutin{animation:none}.discard{opacity:0}}
+.grip-status{margin:8px 0 10px;border-top:1px solid #435160;border-bottom:1px solid #435160;padding:7px 0}.status-head{display:flex;justify-content:space-between;align-items:center;font-size:13px;margin-bottom:5px}.grip-row{display:flex;gap:8px;align-items:baseline;margin:4px 0}.grip-row>b{font-size:11px;min-width:80px;font-weight:600}.grip-row>div{display:flex;flex-wrap:wrap;gap:4px}.grip-row span{font-size:11px;padding:3px 6px;background:#273441;border-radius:3px}.boost{color:#e5c477}.weaken{color:#b1b9c2}.move .power-why{color:#e5c477;font-size:10px}.move .power-why.weaken{color:#aab6c3}.reward{padding:10px 0;border-bottom:1px solid #435160;margin:6px 0}.reward>b{font-size:12px;color:#e5c477}.reward-row{display:flex;gap:8px;justify-content:space-between;font-size:12px;margin-top:6px}.reward-row strong{color:#e5c477;white-space:nowrap}.pose-note{min-height:70px;padding:20px 12px;text-align:center;color:#bcc9d6;font-size:12px}.mini.chosen{padding-top:20px}.move.chosen .copy{padding-top:15px}</style></head><body><main id="app"><p>起動中…</p><noscript>JavaScriptを有効にしてください。</noscript></main><script src="three-r160.min.js"></script><script>/* Procedural articulated gi mannequins. World units are metres. */
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+const vec=a=>V(...a);
+const group=(parent,x=0,y=0,z=0)=>{const g=new THREE.Group(); parent.add(g);g.position.set(x,y,z);return g};
+const material=color=>new THREE.MeshStandardMaterial({color,flatShading:true,roughness:.83});
+function mesh(parent,geometry,mat,x=0,y=0,z=0){
+ const m=new THREE.Mesh(geometry,mat);parent.add(m);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;return m;
+}
+// Horizontal polygon rings allow an angular jaw, tapered cuffs and a tailored jacket.
+function form(p,rings,mat,n=12){
+ const pos=[],idx=[];
+ for(const [y,w,d,z=0] of rings)for(let i=0;i<n;i++){
+  const a=(i+.5)*2*Math.PI/n;pos.push(w*Math.sin(a),y,z+d*Math.cos(a));
+ }
+ for(let j=0;j<rings.length-1;j++)for(let i=0;i<n;i++){
+  let a=j*n+i,b=j*n+(i+1)%n;idx.push(a,b,b+n,a,b+n,a+n);
+ }
+ for(let i=1;i<n-1;i++){idx.push(0,i+1,i);let k=(rings.length-1)*n;idx.push(k,k+i,k+i+1)}
+ const geom=new THREE.BufferGeometry();geom.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));geom.setIndex(idx);geom.computeVertexNormals();return mesh(p,geom,mat);
+}
+function ell(p,x,y,z,w,h,d,mat){
+ const m=mesh(p,new THREE.SphereGeometry(1,12,9),mat,x,y,z);m.scale.set(w,h,d);return m;
+}
+function strip(p,a,b,width,depth,mat){
+ const dir=vec(b).sub(vec(a)), m=mesh(p,new THREE.BoxGeometry(width,dir.length(),depth),mat);
+ m.position.copy(vec(a).lerp(vec(b),.5));m.quaternion.setFromUnitVectors(V(0,1,0),dir.normalize());return m;
+}
+const labels={spine:'胸・背骨',neck:'首・頭'};
+for(const [s,side] of [['L','左'],['R','右']])for(const [key,name] of Object.entries({Shoulder:'肩',Elbow:'肘',Wrist:'手首',Hip:'股関節',Knee:'膝',Ankle:'足首'}))labels[s+key]=side+name;
+function makeFighter(parent,blue,partner){
+ const gi=material(blue?0x275bc0:0xe8e6d9),trim=material(blue?0x457cde:0xfffff3),joint=material(0x8c624c),skin=material(blue?0xd5a781:0xe0b18e),belt=material(0x272c32);
+ const root=group(parent),nodes={};
+ function node(name,p,x,y,z){const g=group(p,x,y,z);nodes[name]=g;g.userData.key=name;return g}
+ const spine=node('spine',root,0,.055,0);
+ form(root,[[-.12,.187,.122],[.01,.177,.135],[.09,.14,.107]],gi);
+ form(spine,[[0,.143,.107],[.14,.17,.111],[.31,.222,.129],[.39,.203,.108],[.428,.091,.074]],gi);
+ strip(spine,[-.069,.426,.066],[.115,.062,.104],.047,.021,trim);
+ strip(spine,[.073,.426,.071],[-.033,.221,.129],.047,.022,trim);
+ form(root,[[.046,.166,.126],[.105,.16,.118]],belt);
+ ell(root,.033,.07,.126,.033,.028,.025,belt);
+ strip(root,[.032,.07,.131],[-.014,-.043,.145],.032,.015,belt);
+ strip(root,[.035,.067,.13],[.109,-.014,.136],.033,.015,belt);
+ const neck=node('neck',spine,0,.424,0);
+ ell(neck,0,.029,0,.063,.062,.06,joint);
+ form(neck,[[.052,.048,.063,.011],[.079,.074,.083,.012],[.145,.091,.101],[.207,.09,.097],[.247,.065,.073],[.263,.033,.04]],skin);
+ ell(neck,0,.14,.093,.02,.031,.027,skin);
+ for(const k of [-1,1])ell(neck,k*.089,.139,-.002,.012,.025,.016,skin);
+ if(!blue){
+  const hair=material(0x302b27);
+  // The hairline rises above the brow and tapers down over the nape.
+  const cap=form(neck,[[.164,.094,.103],[.21,.095,.102],[.25,.071,.081],[.272,.032,.04],[.275,.002,.002]],hair);
+  const vertices=cap.geometry.attributes.position;
+  for(let i=0;i<12;i++)vertices.setY(i,.153+.044*vertices.getZ(i)/.103);
+  vertices.needsUpdate=true;cap.geometry.computeVertexNormals();
+ }
+ for(const [side,k] of [['L',1],['R',-1]]){
+  const sh=node(side+'Shoulder',spine,k*.192,.352,0), el=node(side+'Elbow',sh,0,-.294,0),wr=node(side+'Wrist',el,0,-.257,0);
+  ell(sh,0,0,0,.087,.088,.088,gi);form(sh,[[-.279,.062,.066],[-.16,.079,.081],[-.025,.089,.087]],gi);
+  ell(el,0,0,0,.057,.057,.057,joint);form(el,[[-.23,.056,.054],[-.12,.067,.067],[-.011,.066,.067]],gi);
+  form(el,[[-.232,.057,.056],[-.212,.059,.058]],trim);ell(wr,0,-.055,.002,.045,.08,.03,skin);
+  ell(wr,-k*.036,-.043,.018,.018,.043,.019,skin);
+  const hip=node(side+'Hip',root,k*.105,-.04,0),kn=node(side+'Knee',hip,0,-.423,0),an=node(side+'Ankle',kn,0,-.414,0);
+  ell(hip,0,0,0,.10,.106,.108,gi);form(hip,[[-.408,.078,.077],[-.223,.098,.102],[-.014,.108,.111]],gi);
+  ell(kn,0,0,0,.071,.071,.071,joint);form(kn,[[-.379,.061,.06],[-.19,.081,.082],[-.012,.081,.083]],gi);
+  form(kn,[[-.382,.063,.062],[-.358,.065,.064]],trim);ell(an,0,-.016,.057,.053,.044,.112,skin);
+ }
+ // Pose each segment using a stable bend plane. The lower segment inherits the upper rotation.
+ function setFrame(g,up,front){
+  const y=up.clone().normalize(),x=y.clone().cross(front).normalize(),z=x.clone().cross(y);
+  const world=new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x,y,z));
+  g.quaternion.copy(g.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(world));
+  g.updateWorldMatrix(true,true);
+ }
+ root.position.copy(blue?V(.255,.447,.065):V(.145,.18,-.04));
+ setFrame(root,blue?V(-.46,.88,-.11):V(-.89,.12,-.44),blue?V(-.86,-.48,-.22):V(-.42,.22,.88));
+ function bend(s,upper,lower,end,target,pole){
+  const a=nodes[s+upper],b=nodes[s+lower],c=nodes[s+end],start=a.getWorldPosition(V(0,0,0));
+  const delta=vec(target).sub(start),axis=delta.clone().normalize(),l1=b.position.length(),l2=c.position.length(),d=THREE.MathUtils.clamp(delta.length(),Math.abs(l1-l2)+.001,l1+l2-.001);
+  const perp=vec(pole).sub(start);perp.addScaledVector(axis,-perp.dot(axis)).normalize();
+  const dist=(l1*l1-l2*l2+d*d)/(2*d),mid=start.clone().addScaledVector(axis,dist).addScaledVector(perp,Math.sqrt(Math.max(0,l1*l1-dist*dist)));
+  const endPos=start.clone().addScaledVector(axis,d);
+  setFrame(a,start.clone().sub(mid),perp);setFrame(b,mid.clone().sub(endPos),perp);
+  if(end==='Ankle')setFrame(c,V(0,1,0),blue?V(.98,0,-.12):V(.87,0,-.48));
+ }
+ const pos=n=>n.getWorldPosition(V(0,0,0));
+ // Align a toe-down foot so the lowest actual foot vertex meets the mat.
+ function planted(side,ankle,pole,up,forward,lockKnee=false){
+  const foot=nodes[side+'Ankle'];
+  setFrame(foot,up,forward);
+  const sole=foot.children[0],vertices=sole.geometry.attributes.position;
+  let lowest=Infinity;
+  for(let i=0;i<vertices.count;i++){
+   const v=sole.localToWorld(V(0,0,0).fromBufferAttribute(vertices,i));
+   lowest=Math.min(lowest,v.y-pos(foot).y);
+  }
+  ankle.y=-.023-lowest;
+  if(lockKnee){
+   const dy=ankle.y-pole.y;
+   const horizontal=ankle.clone().sub(pole).setY(0).setLength(Math.sqrt(.414**2-dy**2));
+   ankle.x=pole.x+horizontal.x;ankle.z=pole.z+horizontal.z;
+  }
+  bend(side,'Hip','Knee','Ankle',ankle.toArray(),pole.toArray());
+  setFrame(foot,up,forward);
+ }
+ if(blue){
+  // Wide left base, right knee inside the guard, heels up and toes folded under.
+  planted('R',V(.77,0,-.245),V(.19,.052,-.22),V(-.90,.42,0),V(-.42,-.90,.05));
+  planted('L',V(.52,0,.51),V(.01,.05,.36),V(-.85,.48,-.20),V(-.46,-.88,-.1));
+  bend('L','Shoulder','Elbow','Wrist',[-.135,.267,.265],[.15,.49,.42]);
+  bend('R','Shoulder','Elbow','Wrist',[-.15,.49,-.18],[.22,.56,-.29]);
+  neck.rotation.x=.18;
+ }else{
+  spine.rotation.x=.40;neck.rotation.x=.28;
+  const t=partner.nodes,at=(key,offset)=>t[key].localToWorld(vec(offset));
+  function kneeToward(side,target){
+   const hip=pos(nodes[side+'Hip']);
+   return hip.clone().add(target.clone().sub(hip).setLength(nodes[side+'Knee'].position.length()));
+  }
+  const pit=kneeToward('R',pos(t.RKnee).add(V(.085,.105,-.035)));
+  const calf=pos(t.RKnee).lerp(pos(t.RAnkle),.72);
+  planted('R',calf.add(V(.03,.10,.065)),pit,V(-.45,-.45,.77),V(.36,-.90,-.22),true);
+  const shield=kneeToward('L',at('spine',[0,.20,.181]));
+  const flank=partner.root.localToWorld(V(-.224,.044,-.042));
+  const ankle=shield.clone().add(flank.sub(shield).setLength(.414));
+  bend('L','Hip','Knee','Ankle',ankle.toArray(),shield.toArray());
+  setFrame(nodes.LAnkle,V(-.18,.92,.32),V(.78,.02,-.60));
+  function palm(side,contact,pole){
+   const shoulder=pos(nodes[side+'Shoulder']);
+   const toward=contact.clone().sub(shoulder).normalize();
+   const wrist=contact.clone().addScaledVector(toward,-.092);
+   bend(side,'Shoulder','Elbow','Wrist',wrist.toArray(),pole);
+   setFrame(nodes[side+'Wrist'],toward.negate(),V(0,1,.16));
+  }
+  palm('L',at('LShoulder',[.018,.015,.068]),[-.32,.44,.19]);
+  palm('R',at('LWrist',[.0,-.008,.027]),[-.38,.068,.11]);
+ }
+ const base={};for(const [k,g] of Object.entries(nodes))base[k]=g.quaternion.clone();
+ return {root,nodes,base,origin:root.position.clone(),orientation:root.quaternion.clone()};
+}
+
+(()=>{
+ 'use strict';
+ const V=(x,y,z)=>new THREE.Vector3(x,y,z), radians=THREE.MathUtils.degToRad;
+ let scene,renderer,camera,fighters,observer,theta=Math.PI-.18,phi=1.18,zoom=1,activePose=null;
+ const poseLibrary={"knee":{"format":"kumikata-pose","version":3,"fighters":[{"angles":{"root":[0,0,0],"spine":[-17,0,0],"neck":[0,0,0],"LShoulder":[-30,-1,16],"LElbow":[67,7,-12],"LWrist":[50,0,0],"LHip":[-2,0,0],"LKnee":[0,0,0],"LAnkle":[0,0,0],"RShoulder":[-38,-7,-12],"RElbow":[-8,-47,-5],"RWrist":[-30,0,0],"RHip":[0,0,0],"RKnee":[0,0,0],"RAnkle":[0,0,0]},"position":[0,0,0]},{"angles":{"root":[0,0,0],"spine":[0,0,0],"neck":[0,0,0],"LShoulder":[29,-25,-69],"LElbow":[-167,0,0],"LWrist":[0,0,0],"LHip":[52,35,-68],"LKnee":[5,12,17],"LAnkle":[-13,0,0],"RShoulder":[72,5,-30],"RElbow":[-78,-3,156],"RWrist":[-16,5,43],"RHip":[75,2,-13],"RKnee":[-175,22,-5],"RAnkle":[0,0,0]},"position":[-7,-3,-28]}]},"flat":{"format":"kumikata-pose","version":3,"fighters":[{"angles":{"root":[0,0,0],"spine":[-17,0,0],"neck":[0,0,0],"LShoulder":[-30,-1,16],"LElbow":[67,7,-12],"LWrist":[50,0,0],"LHip":[-2,0,0],"LKnee":[0,0,0],"LAnkle":[0,0,0],"RShoulder":[-22,0,-5],"RElbow":[-7,-93,-5],"RWrist":[-30,0,0],"RHip":[0,0,0],"RKnee":[0,0,0],"RAnkle":[0,0,0]},"position":[0,0,0]},{"angles":{"root":[-16,75,16],"spine":[-24,0,18],"neck":[0,0,0],"LShoulder":[29,-25,-69],"LElbow":[-167,0,0],"LWrist":[0,0,0],"LHip":[38,30,-70],"LKnee":[-39,8,12],"LAnkle":[-13,0,0],"RShoulder":[72,5,-30],"RElbow":[-78,-3,156],"RWrist":[-16,5,43],"RHip":[7,-65,-72],"RKnee":[-122,105,-13],"RAnkle":[0,0,0]},"position":[-10,-8,1]}]},"clinch":{"format":"kumikata-pose","version":3,"fighters":[{"angles":{"root":[52,0,0],"spine":[17,0,1],"neck":[0,0,0],"LShoulder":[-30,-1,-14],"LElbow":[135,7,-16],"LWrist":[0,75,0],"LHip":[-1,-1,-13],"LKnee":[-48,36,0],"LAnkle":[0,0,0],"RShoulder":[-22,0,-5],"RElbow":[-7,-93,-5],"RWrist":[-30,0,0],"RHip":[0,0,0],"RKnee":[-54,-7,14],"RAnkle":[35,-39,0]},"position":[-25,-13,0]},{"angles":{"root":[-16,75,16],"spine":[-24,0,39],"neck":[0,0,0],"LShoulder":[31,-25,62],"LElbow":[-167,0,0],"LWrist":[0,0,0],"LHip":[52,69,-59],"LKnee":[-6,0,-1],"LAnkle":[-13,0,0],"RShoulder":[73,-29,-72],"RElbow":[-78,-3,156],"RWrist":[-16,5,43],"RHip":[37,-65,-72],"RKnee":[-148,105,-13],"RAnkle":[0,0,0]},"position":[-10,-8,1]}]}};
+ const canvas=document.createElement('canvas');
+ // Software preview for browsers where a GPU context cannot be created.
+class CanvasPoseRenderer {
+ constructor(){this.domElement=canvas;this.ctx=this.domElement.getContext('2d');this.shadowMap={};this.ratio=1}
+ setPixelRatio(n){this.ratio=Math.min(n,1.5)}
+ setSize(w,h){this.domElement.width=Math.round(w*this.ratio);this.domElement.height=Math.round(h*this.ratio)}
+ render(scene,camera){
+  scene.updateMatrixWorld(true);camera.updateMatrixWorld(true);
+  const ctx=this.ctx,w=this.domElement.width,h=this.domElement.height;
+  const project=p=>{const v=p.clone().project(camera);return [(v.x+1)*w/2,(1-v.y)*h/2,v.z]};
+  ctx.fillStyle='#26323d';ctx.fillRect(0,0,w,h);
+  function line(points,color,width){ctx.beginPath();let first=true;for(const p of points){const [x,y,z]=project(p);if(z>1||z<0){first=true;continue}if(first)ctx.moveTo(x,y);else ctx.lineTo(x,y);first=false}ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke()}
+  for(let i=-12;i<=12;i++){const a=[],b=[];for(let j=-24;j<=24;j++){a.push(V(i/2,-.022,j/4));b.push(V(j/4,-.022,i/2))}line(a,'#34434f',1);line(b,'#34434f',1)}
+  const circle=(x,z,rx,rz)=>Array.from({length:81},(_,i)=>V(x+rx*Math.cos(i*Math.PI/40),-.02,z+rz*Math.sin(i*Math.PI/40)));
+  line(circle(0,0,1.305,1.305),'#52616d',2);
+  for(const f of fighters){const p=f.root.position;ctx.beginPath();circle(p.x-.08,p.z,.51,.25).forEach((v,i)=>{const [x,y]=project(v);if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y)});ctx.fillStyle='#51695932';ctx.fill()}
+  const tris=[],light=V(-.4,.85,.57).normalize();
+  for(const f of fighters)f.root.traverse(m=>{
+   if(!m.isMesh)return;const g=m.geometry,attr=g.attributes.position,indices=g.index.array;
+   const world=Array.from({length:attr.count},(_,i)=>V(0,0,0).fromBufferAttribute(attr,i).applyMatrix4(m.matrixWorld)),screen=world.map(project);
+   const color=m.material.color.clone().convertLinearToSRGB();
+   for(let i=0;i<indices.length;i+=3){
+    const [a,b,c]=[indices[i],indices[i+1],indices[i+2]],p=screen[a],q=screen[b],r=screen[c];
+    if((q[0]-p[0])*(r[1]-p[1])-(q[1]-p[1])*(r[0]-p[0])>=0)continue;
+    if([p,q,r].some(v=>v[2]>=1||v[2]<=0))continue;
+    const normal=world[b].clone().sub(world[a]).cross(world[c].clone().sub(world[a])).normalize(),shade=.72+.29*Math.max(0,normal.dot(light));
+    tris.push({p,q,r,depth:p[2]+q[2]+r[2],color:'rgb('+[color.r,color.g,color.b].map(v=>Math.round(255*v*shade)).join(',')+')'});
+   }
+  });
+  tris.sort((a,b)=>b.depth-a.depth);
+  for(const {p,q,r,color} of tris){ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(q[0],q[1]);ctx.lineTo(r[0],r[1]);ctx.closePath();ctx.fillStyle=ctx.strokeStyle=color;ctx.fill();ctx.lineWidth=.55;ctx.stroke()}
+ }
+}
+ function setup(){
+  if(scene)return;
+  scene=new THREE.Scene();scene.background=new THREE.Color(0x26323d);scene.fog=new THREE.FogExp2(0x26323d,.10);
+  try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'low-power'});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap}
+  catch(e){renderer=new CanvasPoseRenderer()}
+  scene.add(new THREE.HemisphereLight(0xfff7e6,0x82958c,2.0));
+  const sun=new THREE.DirectionalLight(0xffefdc,2.1);sun.position.set(-2,5,3);sun.castShadow=true;sun.shadow.mapSize.set(768,768);Object.assign(sun.shadow.camera,{left:-1.8,right:1.8,top:1.8,bottom:-1.8});sun.shadow.normalBias=.008;scene.add(sun);
+  const floor=new THREE.Mesh(new THREE.PlaneGeometry(30,30),new THREE.MeshStandardMaterial({color:0x34434f,flatShading:true,roughness:.9}));floor.rotation.x=-Math.PI/2;floor.position.y=-.024;floor.receiveShadow=true;scene.add(floor);
+  const grid=new THREE.GridHelper(12,24,0x53616c,0x46545e);grid.position.y=-.022;grid.material.transparent=true;grid.material.opacity=.30;scene.add(grid);
+  const top=makeFighter(scene,true);fighters=[top,makeFighter(scene,false,top)];
+  camera=new THREE.PerspectiveCamera(34,1,.03,60);
+  applyPose('knee');
+ }
+ function applyPose(key){
+  if(key===activePose)return;
+  const data=poseLibrary[key];if(!data)throw Error('Unknown pose: '+key);
+  fighters.forEach((f,i)=>{const st=data.fighters[i];f.root.position.copy(f.origin).add(V(...st.position).multiplyScalar(.01));for(const [k,angles] of Object.entries(st.angles)){const q=new THREE.Quaternion().setFromEuler(new THREE.Euler(...angles.map(radians),'XYZ'));const base=k==='root'?f.orientation:f.base[k],node=k==='root'?f.root:f.nodes[k];node.quaternion.copy(base).multiply(q)}});
+  scene.updateMatrixWorld(true);activePose=key;resetPoseView();
+ }
+ function resetPoseView(){
+  theta=Math.PI-.18;phi=1.18;zoom=1;
+  if(!fighters)return;
+  const a=fighters[0].nodes.neck.getWorldPosition(V(0,0,0)),b=fighters[1].nodes.neck.getWorldPosition(V(0,0,0));
+  const dx=a.x-b.x,dz=a.z-b.z;
+  if(Math.abs(dx*Math.cos(theta)-dz*Math.sin(theta))<.10&&Math.hypot(dx,dz)>.10)theta=Math.atan2(-dz,dx);
+  else if(dx*Math.cos(theta)-dz*Math.sin(theta)<0)theta+=Math.PI;
+ }
+ window.resetPoseView=resetPoseView;
+ function draw(){if(!renderer||!camera)return;const el=canvas.parentElement;if(!el)return;const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();const center=V(-.015,.53,-.015),distance=Math.max(2.65,3.35/camera.aspect)*zoom;camera.position.copy(center).add(V(distance*Math.sin(phi)*Math.sin(theta),distance*Math.cos(phi),distance*Math.sin(phi)*Math.cos(theta)));camera.lookAt(center);renderer.render(scene,camera)}
+ function mount(el){
+  if(observer){observer.disconnect();observer=null}
+  if(!el)return;
+  const host=el.closest('.arena');
+  try{setup();applyPose(el.dataset.pose||'knee');if(!renderer)throw Error('3D renderer unavailable');}
+  catch(e){console.warn('Pose rendering unavailable',e);if(host){host.classList.remove('pose-ready');el.hidden=true}else{el.textContent='3D表示を開始できませんでした。試合は開始できます。'}return}
+  el.hidden=false;el.replaceChildren(canvas);const hint=document.createElement('small');hint.textContent='ドラッグで回転 · ピンチでズーム';el.append(hint);
+  if(!renderer){const msg=document.createElement('div');msg.className='model-error';msg.textContent='このブラウザで3D表示を開始できませんでした。Safariで開き直してください。';el.append(msg);return}
+  if(typeof ResizeObserver!=='undefined'){observer=new ResizeObserver(draw);observer.observe(el)}
+  const pointers=new Map();let lastDistance=0,lastX=0,lastY=0;
+  canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});lastX=e.clientX;lastY=e.clientY;if(pointers.size===2){const a=[...pointers.values()];lastDistance=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)}};
+  canvas.onpointermove=e=>{if(!pointers.has(e.pointerId))return;const prev=pointers.get(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size===1){theta-=(e.clientX-prev.x)*.009;phi=Math.max(.22,Math.min(Math.PI-.18,phi+(e.clientY-prev.y)*.008))}else if(pointers.size===2){const a=[...pointers.values()],d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);if(lastDistance)zoom=Math.max(.72,Math.min(1.7,zoom*lastDistance/d));lastDistance=d}draw()};
+  const release=e=>{pointers.delete(e.pointerId);lastDistance=0};canvas.onpointerup=release;canvas.onpointercancel=release;canvas.onlostpointercapture=release;
+  try{draw();if(host)host.classList.add('pose-ready')}catch(e){console.warn('Pose rendering unavailable',e);if(host){host.classList.remove('pose-ready');el.hidden=true}else{el.textContent='3D表示を開始できませんでした。試合は開始できます。'}}
+ }
+ window.mountPose=mount;
+})();
+</script><script>(()=>{"use strict";
+
+const TOP=[
+ {id:'flat',n:'相手をフラットにする',p:7,kind:'transition',desc:'腰をマットへ向ける',success:'フラットハーフへ',weak:'横向きを保たれた'},
+ {id:'cf',n:'枕を取る',p:5,kind:'transition',desc:'頭と肩を制御する',success:'胸を合わせたハーフへ',weak:'頭を押さえきれなかった'},
+ {id:'tu',n:'脇を差す',p:6,kind:'grip',desc:'内側を取り、起き上がりを抑える',success:'トップの脇差し成立',weak:'脇を差しきれなかった'},
+ {id:'block',n:'脇差しをブロックする',p:6,kind:'grip',desc:'脇差しに特攻。他の技には先手を譲る',success:'脇差しを阻止',weak:'相手は別の攻めを選んだ'},
+ {id:'sc',n:'ニーシールドを潰す',p:6,kind:'transition',desc:'膝の壁を突破する',success:'膝の壁を突破',weak:'膝の壁が残った'},
+ {id:'hip',n:'腰を制御する',p:7,kind:'grip',desc:'腰の移動を抑える',success:'腰の制御成立',weak:'腰を制御できなかった'},
+ {id:'bs',n:'バックステップパス',p:4,kind:'finish',desc:'逆方向から脚を越える',success:'パス成功',weak:'ハーフガードを維持された'}
+];
+const BOTTOM=[
+ {id:'frame',n:'フレームを作る',p:7,kind:'grip',desc:'肩に腕の壁を作る',success:'肩フレーム成立',weak:'腕の壁を作れなかった'},
+ {id:'bu',n:'脇を差す',p:6,kind:'grip',desc:'起き上がるための内側を取る',success:'ボトムの脇差し成立',weak:'脇を差しきれなかった'},
+ {id:'gripR',n:'右袖・腕を制御',p:7,kind:'grip',desc:'相手の右腕をつかむ',success:'相手の右腕を制御',weak:'右腕をつかめなかった'},
+ {id:'gripL',n:'左袖・腕を制御',p:7,kind:'grip',desc:'相手の左腕をつかむ',success:'相手の左腕を制御',weak:'左腕をつかめなかった'},
+ {id:'jw',n:'ジョンウェインスイープ',p:3,kind:'finish',desc:'頭側重心を利用して返す',success:'スイープ成功',weak:'返しきれなかった'},
+ {id:'recover',n:'オープンガードへ',p:5,kind:'finish',desc:'脚を戻してガードを回復する',success:'ガード回復',weak:'脚を戻しきれなかった'},
+ {id:'kimura',n:'キムラロックを狙う',p:4,kind:'grip',desc:'枕を取りに来た腕を捕らえる',success:'キムラの組み手成立',weak:'腕を捕らえられなかった'}
+];
+const OPP={top:BOTTOM,bottom:TOP},DECK={top:TOP,bottom:BOTTOM},who=x=>x==='top'?'トップ':'ボトム';
+const clamp=(v,l,h)=>Math.min(h,Math.max(l,v));
+function shuffle(a,rng=Math.random){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+const other=x=>x==='top'?'bottom':'top';
+const fresh=()=>({pos:'knee',frame:false,tu:false,bu:false,hip:false,arms:{R:false,L:false},kimura:false,whizzer:false,kneeFree:false,blockUntil:0,prep:{top:false,bottom:false},turn:1,end:null});
+const POS={knee:'ニーシールド・ハーフ',open:'ハーフガード',flat:'フラットハーフ',clinch:'胸を合わせたハーフ',dog:'ドッグファイト'};
+const mk=(id,n,p,kind,desc,success,weak)=>({id,n,p,kind,desc,success,weak});
+TOP.push(
+ mk('cutR','右腕の組み手を切る',7,'grip','取られた自分の右腕を解放','右腕を解放','右腕はまだ捕まっている'),
+ mk('cutL','左腕の組み手を切る',7,'grip','取られた自分の左腕を解放','左腕を解放','左腕はまだ捕まっている'),
+ mk('peel','フレームを外す',7,'grip','肩を守る腕を外す','フレームを解除','フレームは残った'),
+ mk('knee','膝を抜く',5,'transition','枕と脇差しを使って膝を抜く','膝が抜けた','膝が抜けなかった'),
+ mk('foot','足首を抜く',7,'finish','残った足首を抜いてパス','パス成功','足首を抜けなかった'),
+ mk('whizzer','小手を巻く',7,'grip','差された腕を上から巻く','小手の制御成立','小手を巻けなかった'),
+ mk('flatten','上体を寝かせる',5,'transition','起き上がった相手をマットに戻す','胸を合わせたハーフへ','上体を寝かせられなかった'),
+ mk('prep','姿勢を整える',5,'grip','次ターンのカード力を少し上げる','姿勢を整えた','姿勢を整えられなかった')
+);
+BOTTOM.push(
+ mk('dog','ドッグファイト',6,'transition','脇を差して起き上がる','ドッグファイトへ','起き上がれなかった'),
+ mk('space','フレームで距離を作る',6,'transition','密着を解いて膝を戻す','ニーシールドへ','距離を作れなかった'),
+ mk('rewrap','膝上に絡み直す',7,'transition','抜かれた膝をもう一度絡む','膝上に絡み直した','足首だけが絡んだまま'),
+ mk('back','バックテイク',6,'finish','背後へ回り込む','バックテイク成功','背後へ回れなかった'),
+ mk('tackle','タックルスイープ',6,'finish','奥の脚を取って返す','スイープ成功','奥の脚に届かなかった'),
+ mk('roll','ロールオーバースイープ',6,'finish','潜り込んで返す','スイープ成功','相手が踏みとどまった'),
+ mk('submit','キムラで一本',7,'finish','捕らえた腕を使って一本を狙う','キムラで一本','一本を取れなかった'),
+ mk('prep','姿勢を整える',5,'grip','次ターンのカード力を少し上げる','姿勢を整えた','姿勢を整えられなかった')
+);
+const roles={flat:'develop',cf:'develop',tu:'build',block:'defend',sc:'develop',hip:'build',bs:'finish',cutR:'counter',cutL:'counter',peel:'counter',knee:'develop',foot:'finish',whizzer:'counter',flatten:'develop',prep:'build',frame:'defend',bu:'build',gripR:'build',gripL:'build',jw:'finish',recover:'finish',kimura:'build',dog:'develop',space:'counter',rewrap:'counter',back:'finish',tackle:'finish',roll:'finish',submit:'finish'};
+function available(c,x,g){
+ const dog=g.pos==='dog',shield=g.pos==='knee',clinch=g.pos==='clinch';
+ switch(c.id){
+ case 'flat':case 'sc':return shield&&!g.bu;
+ case 'cf':return !clinch&&!dog&&!g.bu&&!g.kneeFree;
+ case 'tu':return !g.tu&&!dog;
+ case 'block':return !g.bu&&!g.tu&&!dog&&g.blockUntil<g.turn;
+ case 'hip':return !g.hip&&!(g.arms.R&&g.arms.L)&&!g.kneeFree;
+ case 'bs':return g.hip&&!g.bu&&!dog&&!g.kneeFree;
+ case 'cutR':return g.arms.R;
+ case 'cutL':return g.arms.L;
+ case 'peel':return g.frame&&!dog;
+ case 'knee':return clinch&&g.tu&&!g.kneeFree;
+ case 'foot':return g.kneeFree;
+ case 'whizzer':return dog&&!g.whizzer;
+ case 'flatten':return dog;
+ case 'frame':return !g.frame&&!clinch&&!dog&&!g.kneeFree;
+ case 'bu':return !g.bu&&!dog&&!g.kneeFree;
+ case 'gripR':return !g.arms.R&&!dog&&!g.kneeFree;
+ case 'gripL':return !g.arms.L&&!dog&&!g.kneeFree;
+ case 'jw':return !g.bu&&!g.tu&&!dog&&!g.kneeFree;
+ case 'recover':return !clinch&&!dog&&!g.kneeFree&&(g.frame||g.arms.R||g.arms.L);
+ case 'kimura':return !g.kimura&&!dog&&!g.kneeFree;
+ case 'dog':return g.bu&&!clinch&&!dog&&!g.kneeFree;
+ case 'space':return !shield&&!dog&&!g.kneeFree;
+ case 'rewrap':return g.kneeFree;
+ case 'back':case 'tackle':case 'roll':return dog;
+ case 'submit':return g.kimura;
+ case 'prep':return true;
+ default:return false;
+ }
+}
+function powered(c,x,g){
+ let v=c.p,why=[];
+ const add=(d,t)=>{v+=d;why.push(t+(d>0?' +':' ')+d)};
+ if(x==='top'){
+  if(['cf','flat','sc'].includes(c.id)&&g.hip)add(2,'腰の制御');
+  if(['cf','flat','sc','tu'].includes(c.id)&&g.frame)add(-2,'相手のフレーム');
+  if(c.id==='cf'&&g.pos==='knee')add(-1,'膝の壁');
+  if(c.id==='cf'&&g.pos==='flat')add(2,'フラット');
+  if(c.id==='tu'&&g.pos==='clinch')add(2,'枕');
+  if(c.id==='knee'&&g.pos==='clinch'&&g.tu)add(4,'枕＋脇差し');
+  if(c.id==='bs'&&g.hip)add(2,'腰の制御');
+  if(c.id==='foot'&&g.kneeFree)add(2,'膝が抜けた');
+  if(c.id==='flatten'&&g.whizzer)add(3,'小手');
+  if(['cf','flat','sc','knee','bs','foot','hip'].includes(c.id)&&(g.arms.R||g.arms.L))add(g.arms.R&&g.arms.L?-3:-1,'相手の腕制御');
+ }else{
+  if(c.id==='jw'&&(g.arms.R||g.arms.L))add(g.arms.R&&g.arms.L?6:3,g.arms.R&&g.arms.L?'両袖':'片袖');
+  if(['bu','recover'].includes(c.id)&&g.frame)add(2,'肩フレーム');
+  if(c.id==='bu'&&g.blockUntil>=g.turn)add(-4,'脇差しブロック');
+  if(c.id==='bu'&&g.tu)add(-2,'相手の脇差し');
+  if(c.id==='bu'&&g.pos==='clinch')add(-1,'相手の枕');
+  if(c.id==='recover'&&g.hip)add(-2,'相手の腰制御');
+  if(c.id==='recover'&&(g.arms.R||g.arms.L))add(1,'袖制御');
+  if(c.id==='dog'&&g.bu)add(2,'脇差し');
+  if(c.id==='back'&&g.whizzer)add(-3,'相手の小手');
+  if(c.id==='kimura'&&g.arms.L)add(3,'左腕の制御');
+  if(c.id==='space'&&g.tu)add(-2,'相手の脇差し');
+ }
+ if(c.id!=='prep'&&g.prep[x])add(1,'姿勢');
+ return {...c,base:c.p,p:clamp(v,1,10),why:why.join(' ／ '),role:roles[c.id],n:c.id==='tu'&&g.bu||c.id==='bu'&&g.tu?'脇を差し返す':c.n};
+}
+function pool(x,g){return DECK[x].filter(c=>available(c,x,g)).map(c=>powered(c,x,g))}
+function deal(side,g,rng=Math.random){
+ const options=shuffle(pool(side,g),rng),out=[];
+ const take=predicate=>{const c=options.find(c=>!out.includes(c)&&predicate(c));if(c)out.push(c)};
+ const priority=side==='top'?['foot','knee','flatten','cf','tu','flat','bs','sc']:['rewrap','dog','submit','back','tackle','roll','jw','recover'];
+ const follow=priority.find(id=>options.some(c=>c.id===id&&(['foot','knee','dog','submit','back','tackle','roll','flatten','rewrap'].includes(id)||c.p>c.base)));
+ if(follow)take(c=>c.id===follow);else take(c=>c.role==='develop'||c.role==='finish');
+ const counter=c=>c.role==='counter'||(c.id==='tu'&&g.bu)||(c.id==='bu'&&g.tu);
+ if(!out.some(counter))take(counter);
+ for(const c of options)if(out.length<5&&!out.includes(c))out.push(c);
+ return shuffle(out,rng);
+}
+function tags(g,x){
+ const a=x==='top'?[[g.pos==='clinch','枕'],[g.tu,'脇差し'],[g.hip,'腰制御'],[g.whizzer,'小手'],[g.kneeFree,'膝抜け'],[g.blockUntil>=g.turn,'脇差しブロック']]:[[g.frame,'左腕のフレーム'],[g.bu,'脇差し'],[g.arms.R,'相手の右腕'],[g.arms.L,'相手の左腕'],[g.kimura,'キムラ']];
+ if(g.prep[x])a.push([true,'姿勢']);
+ return a.filter(z=>z[0]).map(z=>z[1]);
+}
+function successIds(z,m){return z.side==='both'?[['top',m.t.id],['bottom',m.b.id]]:z.side==='top'?[['top',m.t.id]]:z.side==='bottom'?[['bottom',m.b.id]]:[]}
+function apply(g,z,m){
+ const h={...g,arms:{...g.arms},prep:{top:false,bottom:false}};
+ const shield=()=>{h.pos='knee';h.kneeFree=false;h.tu=false;h.hip=false;h.whizzer=false};
+ for(const [x,id] of successIds(z,m)){
+ switch(id){
+ case 'flat':h.pos='flat';break;
+ case 'sc':h.pos='open';break;
+ case 'cf':h.pos='clinch';h.frame=false;break;
+ case 'tu':h.tu=true;h.bu=false;break;
+ case 'block':h.blockUntil=g.turn+3;break;
+ case 'hip':h.hip=true;break;
+ case 'cutR':h.arms.R=false;break;
+ case 'cutL':h.arms.L=false;h.kimura=false;break;
+ case 'peel':h.frame=false;break;
+ case 'knee':h.kneeFree=true;break;
+ case 'whizzer':h.whizzer=true;break;
+ case 'flatten':h.pos='clinch';h.bu=false;h.frame=false;h.whizzer=false;break;
+ case 'frame':h.frame=true;h.arms.L=false;h.kimura=false;break;
+ case 'bu':h.bu=true;h.tu=false;break;
+ case 'gripR':h.arms.R=true;break;
+ case 'gripL':h.arms.L=true;h.frame=false;break;
+ case 'kimura':h.kimura=true;h.arms.L=true;h.frame=false;break;
+ case 'dog':h.pos='dog';h.frame=false;h.hip=false;h.tu=false;break;
+ case 'space':shield();h.frame=true;h.arms.L=false;h.kimura=false;break;
+ case 'rewrap':h.kneeFree=false;break;
+ case 'prep':h.prep[x]=true;break;
+ case 'bs':case 'foot':case 'jw':case 'recover':case 'back':case 'tackle':case 'roll':case 'submit':h.end={winner:x,title:z.title};break;
+ }
+ }
+ if(m.t?.id==='prep')h.prep.top=true;
+ if(m.b?.id==='prep')h.prep.bottom=true;
+ if(h.pos!=='dog')h.whizzer=false;
+ if(h.pos==='clinch')h.frame=false;
+ if(h.frame){h.arms.L=false;h.kimura=false}
+ if(!h.arms.L)h.kimura=false;
+ if(h.pos!=='clinch')h.kneeFree=false;
+ return h;
+}
+function improvements(before,after){
+ const a=[];
+ for(const x of ['top','bottom']){
+ const old=pool(x,before),now=pool(x,after);
+ for(const c of now){const prev=old.find(d=>d.id===c.id);
+ if(!prev&&['dog','knee','foot','submit','back','tackle','roll','bs','recover'].includes(c.id))a.push({x,n:c.n,unlocked:true,p:c.p});
+ else if(prev&&c.p>prev.p&&c.id!=='prep')a.push({x,n:c.n,from:prev.p,p:c.p,why:c.why});
+ }
+ }
+ return a;
+}
+
+// Matchup modifiers are original experimental rules; they do not reproduce Power Pro Kun Pocket's hidden math.
+function matchup(t,b,g=state){
+ let x=t.p,y=b.p,independent=false,force=null,reason='互いの狙いがぶつかる';
+ const sleeve=['gripR','gripL'].includes(b.id);
+ if(t.id==='block'){if(b.id==='bu'){x=10;y=0;force='top';reason='脇差しを読んでブロック'}else{x=0;force='bottom';if(b.id==='kimura'&&!g.arms.L)y=0;reason='ブロックの狙いが外れた'}}
+ else if(b.id==='kimura'){if(t.id==='cf'){x-=3;y=10;reason='枕を取りに来た腕を捕らえる'}else if(g.arms.L&&t.id!=='cutL'){reason='確保した左腕をキムラへ'}else{y=0;reason='キムラを狙う機会がない'}}
+ else if(b.id==='jw'&&['hip','bs'].includes(t.id)){y=0;reason='お尻側の重心でスイープを防ぐ'}
+ else if(b.id==='jw'&&['cf','flat','tu'].includes(t.id)){y+=3;reason='頭側に重心が移り、スイープの機会が生まれる'}
+ else if(t.id==='tu'&&b.id==='bu'){reason='互いに内側を取り合う'}
+ else if(t.id==='foot'&&b.id==='rewrap'){reason='足首を抜くか、膝上に絡み直すか'}
+ else if(t.id==='whizzer'&&b.id==='back'){y-=3;reason='小手でバックテイクを抑える'}
+ else if((t.id==='cutR'||t.id==='cutL')&&b.id==='jw'){x+=2;reason='袖を切ってスイープを防ぐ'}
+ else if(t.id==='peel'&&b.id==='bu'){x+=1;reason='肩のフレームを外し、脇差しを妨げる'}
+ else if(t.id==='prep'||b.id==='prep'){reason='姿勢を整える間に相手が動く';if(t.kind==='grip'&&b.kind==='grip')independent=true}
+ else if(b.id==='frame'&&['cf','flat'].includes(t.id)){x-=3;y+=2;reason='肩フレームが頭・腰への圧力を妨げる'}
+ else if(t.id==='hip'&&b.id==='recover'){x+=2;y-=2;reason='腰を押さえてガード回復を妨げる'}
+ else if(t.id==='bs'&&b.id==='bu'){x-=2;y+=2;reason='脇差しがパスの動きを妨げる'}
+ else if((t.id==='hip'&&sleeve)||(t.id==='cutR'&&b.id==='gripL')||(t.id==='cutL'&&b.id==='gripR')){independent=true;reason='異なる部位への攻防が両立する'}
+ if(t.id==='prep'||b.id==='prep'){
+  independent=false;
+  if(t.id==='prep'&&b.id==='prep'){x=0;y=0;force='neutral';reason='双方が姿勢を整える'}
+  else if(t.id==='prep'){x=0;force=y>0?'bottom':'neutral';reason='トップは姿勢を整え、ボトムが動く'}
+  else if(t.id!=='block'){y=0;force=x>0?'top':'neutral';reason='ボトムは姿勢を整え、トップが動く'}
+  else {y=0;force='neutral';reason='脇差しブロックの読みが外れ、ボトムは姿勢を整える'}
+ }
+ return {t,b,x:clamp(x,0,10),y:clamp(y,0,10),independent,force,reason};
+}
+function assess(m,rng=Math.random){
+ const jitter=(rng()-.5)*2.4;
+ const diff=m.x-m.y+jitter;
+ const grade=m.force||(!m.x&&!m.y?'neutral':!m.x?'bottom':!m.y?'top':m.independent?'both':diff>=2?'top':diff<=-2?'bottom':'neutral');
+ return {...m,grade,diff};
+}
+const item=(id,label,cls='neutral')=>({id,label,cls});
+const INIT=[item('top','トップが先手','top'),item('bottom','ボトムが先手','bottom'),item('both','双方に攻める機会','both'),item('neutral','膠着')];
+function weighted(entries,rng=Math.random,size=12){
+ let e=entries.filter(z=>z[1]>0);if(!e.length)throw Error('empty reel');
+ if(e.length===1)return Array(size).fill(e[0][0]);
+ const total=e.reduce((a,z)=>a+z[1],0),raw=e.map(z=>z[1]*size/total),count=raw.map(Math.floor);
+ // Preserve rare but nonzero choices when possible.
+ for(let i=0;i<count.length;i++)count[i]=Math.max(1,count[i]);
+ while(count.reduce((a,b)=>a+b,0)>size){let k=-1;for(let i=0;i<count.length;i++)if(count[i]>1&&(k<0||count[i]-raw[i]>count[k]-raw[k]))k=i;if(k<0)throw Error('too many outcomes');count[k]--}
+ while(count.reduce((a,b)=>a+b,0)<size){let k=0;for(let i=1;i<count.length;i++)if(raw[i]-count[i]>raw[k]-count[k])k=i;count[k]++}
+ return shuffle(e.flatMap((z,i)=>Array(count[i]).fill(z[0])),rng);
+}
+function firstReel(m,rng=Math.random){
+ if(m.force)return weighted([[INIT.find(z=>z.id===m.force),1]],rng);
+ if(!m.x&&!m.y)return weighted([[INIT[3],1]],rng);
+ const x=m.x*(m.grade==='top'?1.45:1),y=m.y*(m.grade==='bottom'?1.45:1);
+ return weighted([[INIT[0],x],[INIT[1],y],[INIT[2],m.independent?Math.min(x,y)*1.5:0],[INIT[3],Math.max(1,7-(x+y)*.26)]],rng);
+}
+function formReel(m,lead,rng=Math.random){
+ if(m.force==='top'&&m.t.id==='block')return weighted([[item('solid','ブロック成立','top'),1]],rng);
+ if(lead==='both'){
+  const a=clamp(m.x/11,.08,.9),b=clamp(m.y/11,.08,.9);
+  return weighted([[item('both','双方の技が成立','both'),a*b],[item('top','トップのみ成立','top'),a*(1-b)],[item('bottom','ボトムのみ成立','bottom'),(1-a)*b],[item('none','双方とも不成立'),(1-a)*(1-b)]],rng);
+ }
+ const v=lead==='top'?m.x:m.y;
+ if(v===0)return weighted([[item('fail','成立の機会なし'),1]],rng);
+ return weighted([[item('solid','形ができた',lead),v+2],[item('partial','あと一歩'),Math.max(2,7-v*.45)],[item('fail','阻まれた'),Math.max(1,8-v)]],rng);
+}
+function nextReel(m,lead,form,rng=Math.random){
+ if(lead==='both'||lead==='neutral'||form==='fail')return null;
+ const c=lead==='top'?m.t:m.b,v=lead==='top'?m.x:m.y;
+ if(c.kind==='grip')return null;
+ const adjusted=clamp(v+(form==='solid'?2:-2),1,10);
+ return weighted([[item('finish',c.success,lead),adjusted+(form==='solid'?2:0)],[item('hold',form==='solid'?'あと一歩で止まる':'ハーフを維持'),Math.max(2,9-adjusted)]],rng);
+}
+function resolve(m,lead,form,last){
+ if(lead==='neutral')return {side:'neutral',title:'膠着',text:'互いの動きを止めた。',finish:false};
+ if(lead==='both'){const sides=form==='both'?['top','bottom']:['top','bottom'].includes(form)?[form]:[];return {side:sides.length===2?'both':sides[0]||'neutral',title:sides.length===2?'双方成立':sides.length?who(sides[0])+'のみ成立':'双方不成立',text:sides.length?sides.map(x=>(x==='top'?m.t:m.b).success).join(' ／ '):'どちらも組み手を作りきれなかった。',finish:false}}
+ const c=lead==='top'?m.t:m.b;
+ const success=c.kind==='grip'?form==='solid':last==='finish';
+ return {side:success?lead:'neutral',title:success?c.success:form==='partial'||last==='hold'?'あと一歩':'不成立',text:success?(c.id==='block'?'相手の脇差しを止めた。次の3ターン、脇差しのカード力が下がる。':who(lead)+'の狙いが通った。'):c.weak,finish:success&&c.kind==='finish'};
+}
+
+
+let side='top',phase='setup',playerHand=[],enemyHand=[],chosen=null,cpuChoice=null,m=null,reels=[],lead='',form='',last='',stageNum=0,strip=[],raf=0,spinStart=0,offset=0,token=0,locked=false,audio=null,sound=true,round=0,state=fresh(),reward=[],result=null,turnLimit=12;
+const root=document.getElementById('app');
+let bgmOn=true,bgmVolume=.35,bgmBuffer=null,bgmSource=null,bgmGain=null,bgmWant=false,bgmLoad=null,bgmGeneration=0,bgmStatus='未再生';
+try{bgmOn=localStorage.getItem('hg-bgm-on')!=='0';const v=localStorage.getItem('hg-bgm-volume');if(v!==null&&Number.isFinite(+v))bgmVolume=clamp(+v,0,1)}catch(e){}
+function bgmUI(){const b=root.querySelector('#bgm'),v=root.querySelector('#bgm-status');if(b)b.textContent='BGM '+(bgmOn?'ON':'OFF');if(v)v.textContent=bgmStatus}
+function bgmContext(){if(!audio)audio=new (window.AudioContext||window.webkitAudioContext)();if(audio.state!=='running')audio.resume().catch(()=>{});return audio}
+function bgmStop(fade=true){bgmWant=false;const src=bgmSource,g=bgmGain;bgmSource=null;bgmGain=null;if(src&&g&&audio){const t=audio.currentTime;try{g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);if(fade){g.gain.linearRampToValueAtTime(0,t+.7);src.stop(t+.72)}else src.stop(t)}catch(e){}}bgmStatus=bgmOn?'待機中':'OFF';bgmUI()}
+let bgmBytes=null;
+function warmBgm(){if(!bgmBytes)bgmBytes=fetch('./assets/battle-loop.m4a.b64?v=20261207-courtside').then(r=>{if(!r.ok)throw Error('missing audio');return r.text()}).then(encoded=>{const raw=atob(encoded.trim()),bytes=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);return bytes.buffer}).catch(e=>{bgmBytes=null;throw e});return bgmBytes}
+function bgmPlayBuffer(){if(!bgmWant||!bgmOn||!bgmBuffer||bgmSource||!audio||(phase==='result'&&state.end))return;const src=audio.createBufferSource(),g=audio.createGain();src.buffer=bgmBuffer;src.loop=true;src.loopStart=0;src.loopEnd=bgmBuffer.duration;const t=audio.currentTime;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(bgmVolume,t+.045);src.connect(g);g.connect(audio.destination);src.start(t,0);bgmSource=src;bgmGain=g;src.onended=()=>{src.disconnect();g.disconnect()};bgmStatus='再生中';bgmUI()}
+function bgmStart(){if(!bgmOn||(phase==='result'&&state.end))return;bgmWant=true;try{const ctx=bgmContext();if(bgmBuffer){bgmPlayBuffer();return}if(bgmLoad)return;const gen=++bgmGeneration;bgmStatus='読み込み中';bgmUI();bgmLoad=warmBgm().then(data=>ctx.decodeAudioData(data.slice(0))).then(buf=>{if(gen!==bgmGeneration)return;bgmBuffer=buf;bgmStatus='準備完了';bgmPlayBuffer();bgmUI()}).catch(()=>{if(gen!==bgmGeneration)return;bgmStatus='BGMを読み込めません（再試行してください）';bgmUI()}).finally(()=>{if(gen===bgmGeneration)bgmLoad=null})}catch(e){bgmStatus='音声を開始できません';bgmUI()}}
+function bgmToggle(){bgmOn=!bgmOn;try{localStorage.setItem('hg-bgm-on',bgmOn?'1':'0')}catch(e){}if(bgmOn)bgmStart();else bgmStop(false);bgmUI()}
+function bgmSetVolume(v){bgmVolume=clamp(Number(v),0,1);if(bgmGain&&audio)bgmGain.gain.setTargetAtTime(bgmVolume,audio.currentTime,.03);try{localStorage.setItem('hg-bgm-volume',String(bgmVolume))}catch(e){}}
+
+
+function beep(type){if(!sound)return;try{const ctx=bgmContext(),now=ctx.currentTime,notes=type==='start'?[392,523,784]:type==='success'?[523,659,784]:type==='bad'?[294,196]:type==='cut'?[330,440]:[580];notes.forEach((f,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.045,now+i*.065);g.gain.exponentialRampToValueAtTime(.001,now+i*.065+.09);o.connect(g);g.connect(ctx.destination);o.start(now+i*.065);o.stop(now+i*.065+.1)})}catch(e){}}
+function delayed(fn,ms){const t=token;setTimeout(()=>{if(t===token)fn()},ms)}
+function resetTimers(){token++;cancelAnimationFrame(raf);locked=false}
+function head(){return '<header class="barhead"><div><h1>HALF GUARD</h1><small>v0.1.1 · 組み手と継続対戦</small></div><button id="home">開始画面</button></header>'}
+function pose(){const key=!state.kneeFree&&({knee:'knee',flat:'flat',clinch:'clinch'})[state.pos];const title=POS[state.pos]+(state.kneeFree?' · 膝が抜けた':'');return '<div class="arena"><b>'+title+'</b>'+(key?'<div class="pose-viewer" data-pose="'+key+'"></div>':'<div class="pose-note">'+(state.pos==='dog'?'ボトムが起き上がり、横から攻められる状態':state.kneeFree?'トップの膝は抜け、足首だけが絡んでいる':'膝の壁がなくなった状態')+'</div>')+'</div>'}
+function status(){return '<div class="grip-status"><div class="status-head"><b>ターン '+state.turn+' / '+turnLimit+'</b><small>'+POS[state.pos]+'</small></div>'+['top','bottom'].map(x=>'<div class="grip-row"><b class="'+x+'">'+who(x)+(x===side?'（自分）':'')+'</b><div>'+ (tags(state,x).map(t=>'<span>'+t+'</span>').join('')||'<small>組み手なし</small>')+'</div></div>').join('')+'</div>'}
+function footer(){return '<div class="soundline"><button id="bgm">BGM '+(bgmOn?'ON':'OFF')+'</button><button id="se">SE '+(sound?'ON':'OFF')+'</button><small id="bgm-status">'+bgmStatus+'</small></div><footer class="links"><a href="./experiment-v010.html">単発版 v0.1.0</a><span>継続対戦の試作</span></footer>'}
+function rules(){return '<details class="info"><summary>カード力・有利の見方</summary><p>現在使える技から原則5枚ずつ配ります。展開や解除に必要なカードを優先し、残りはランダム。候補が少ない時は5枚未満になります。相手の手札は見えますが、選ぶカードは見えません。「有利 2/5」は相手の手札のうち相性を含めて優勢な枚数であり、勝率ではありません。</p><p>成立した組み手は次ターンに残り、技を強化したり新しい技を解放します。相手の解除技で失うこともあります。12ターンで決着がなければ引き分け。カード力は試作の仮値。スタミナ・手札交換は未実装です。</p></details>'}
+function advantage(c){return enemyHand.filter(e=>{let z=side==='top'?matchup(c,e):matchup(e,c);return z.force?z.force===side:side==='top'?z.x>z.y:z.y>z.x}).length}
+function playerCards(){return playerHand.map(c=>{let state=chosen?(c.id===chosen.id?' chosen':' discard'):'';return '<button class="move '+side+state+'" data-card="'+c.id+'" '+(chosen?'disabled':'')+'><span class="pow"><b class="'+(c.p>c.base?'boost':c.p<c.base?'weaken':'')+'">'+c.p+'</b><small>'+(c.p!==c.base?c.base+' → '+c.p:'カード力')+'</small></span><span class="copy"><b>'+c.n+'</b><small>'+c.desc+'</small>'+(c.why?'<small class="power-why '+(c.p<c.base?'weaken':'')+'">'+c.why+'</small>':'')+'<span class="matchup">有利 '+advantage(c)+' / '+enemyHand.length+'</span></span></button>'}).join('')}
+function enemyCards(){return enemyHand.map(c=>{let state=phase==='revealed'?(c.id===cpuChoice.id?' chosen':' discard'):'';return '<div class="mini '+(side==='top'?'bottom':'top')+state+'"><span>'+c.n+'</span><strong>'+c.p+'</strong></div>'}).join('')}
+function face(c,x){return '<div class="face '+x+'"><small>'+who(x)+(side===x?' · あなた':' · CPU')+'</small><strong>'+c.n+'</strong><small>カード力 '+c.p+'</small></div>'}
+function duel(){return '<div class="duel">'+face(m.t,'top')+'<div class="vs">VS</div>'+face(m.b,'bottom')+'</div>'}
+const stageNames=['主導権','技の成立度','その後の展開'];
+function history(){return '<div class="history">'+stageNames.map((n,i)=>'<div><small>'+n+'</small><b class="'+(reels[i]?.cls||'neutral')+'">'+(reels[i]?.label||(phase==='result'?'不要':'—'))+'</b></div>').join('')+'</div>'}
+function qualityTitle(){return m.grade==='top'?'トップ優勢':m.grade==='bottom'?'ボトム優勢':m.grade==='both'?'双方に攻める余地':'互角の攻防'}
+function stageUI(){
+ if(phase==='announce')return '<section class="stage cutin"><div class="impact">勝負！</div><p>両者の狙いがぶつかる</p></section>';
+ if(phase==='quality')return '<section class="stage cutin"><small>攻防の形勢</small><div class="big '+m.grade+'">'+qualityTitle()+'</div><p>'+m.reason+'</p></section>';
+ if(phase==='spin'||phase==='stopped')return '<section class="stage"><h2>第'+(stageNum+1)+'判定 · '+stageNames[stageNum]+'</h2><div class="reel"><div class="strip" id="strip">'+[...strip,...strip,...strip].map(z=>'<div class="cell '+z.cls+'">'+z.label+'</div>').join('')+'</div><div class="target"></div></div></section><button class="primary reel-button" id="stop" '+(phase==='stopped'?'disabled':'')+'>'+(phase==='stopped'?'停止 · '+reels.at(-1).label:'STOP')+'</button><p class="explain">中央の枠で止める。出目は前の判定で変わります。</p>';
+ const z=result||resolve(m,lead,form,last);
+ const mood=z.side===side?'win':z.side==='top'||z.side==='bottom'?'loss':'';
+ return '<section class="stage result-stage '+mood+'" role="status"><small>攻防結果</small>'+(state.end?'<div class="verdict">'+(state.end.winner==='neutral'?'引き分け':state.end.winner===side?'勝利':'敗北')+'</div>':'')+'<div class="big '+z.side+'">'+z.title+'</div><p>'+z.text+'</p></section>'+(!state.end?rewardUI():'')+status()+'<button class="primary" id="again">'+(state.end?'もう一試合':'次のターン')+'</button>';
+
+}
+function rewardUI(){return reward.length?'<div class="reward"><b>次の攻防で変化する技</b>'+reward.slice(0,5).map(c=>'<div class="reward-row"><span class="'+c.x+'">'+who(c.x)+' · '+c.n+'</span><strong>'+ (c.unlocked?'解放 '+c.p:c.from+' → '+c.p)+'</strong></div>').join('')+'</div>':''}
+function render(){
+ if(phase==='setup'){
+  root.innerHTML=head()+pose()+'<div class="intro"><h2>組み手を育てて勝つ</h2><p>相手の狙いを読み、組み手を作って決着へ。最大12ターンの継続対戦です。</p></div><div class="start-actions"><button id="play-top" class="top"><b>トップ（青）</b><small>パスに向けて攻める</small></button><button id="play-bottom" class="bottom"><b>ボトム（白）</b><small>組み手とスイープを狙う</small></button></div>'+rules()+footer();
+  root.querySelector('#play-top').onclick=()=>startRound('top',true);root.querySelector('#play-bottom').onclick=()=>startRound('bottom',true);
+ }else if(['choose','picked','revealed'].includes(phase)){
+  root.innerHTML=head()+status()+pose()+'<div class="section-label">相手の手札 <small>'+enemyHand.length+'枚</small></div><div class="enemy-hand">'+enemyCards()+'</div><div class="section-label">あなたの手札 <small>'+who(side)+' · '+(phase==='choose'?'1枚を選択':'選択確定')+'</small></div><div class="hand">'+playerCards()+'</div><p class="explain">カード力と「有利」の枚数を見て相手の行動を読む。</p>'+rules()+footer();
+  root.querySelectorAll('[data-card]').forEach(el=>el.onclick=()=>selectCard(el.dataset.card));
+ }else{
+  root.innerHTML=head()+duel()+stageUI()+history()+footer();
+  const stop=root.querySelector('#stop');if(stop)stop.onclick=stopReel;
+  const again=root.querySelector('#again');if(again)again.onclick=()=>startRound(side,!!state.end);
+ }
+ root.querySelector('#home').onclick=setup;
+ root.querySelector('#bgm').onclick=()=>{if(phase==='setup'){bgmOn=!bgmOn;try{localStorage.setItem('hg-bgm-on',bgmOn?'1':'0')}catch(e){}bgmStop(false);bgmUI()}else bgmToggle()};
+ root.querySelector('#se').onclick=()=>{sound=!sound;root.querySelector('#se').textContent='SE '+(sound?'ON':'OFF');if(sound)beep('tick')};
+ try{window.mountPose?.(root.querySelector('.pose-viewer'))}catch(e){const el=root.querySelector('.pose-viewer');if(el)el.textContent='3Dプレビューなしでも試遊できます。'}
+}
+function setup(){resetTimers();bgmStop(false);phase='setup';round=0;state=fresh();render();if(bgmOn&&!bgmBuffer)warmBgm().catch(()=>{});window.scrollTo(0,0)}
+function startRound(x,newSession){resetTimers();side=x;if(newSession){state=fresh();round=0}else{state={...state,turn:state.turn+1}}phase='choose';round++;result=null;reward=[];playerHand=deal(side,state);enemyHand=deal(other(side),state);cpuChoice=enemyHand[Math.floor(Math.random()*enemyHand.length)];chosen=null;m=null;reels=[];lead=form=last='';stageNum=0;render();window.scrollTo(0,0);if(newSession){beep('start');bgmStart()}}
+function selectCard(id){
+ if(phase!=='choose'||locked)return;chosen=playerHand.find(c=>c.id===id);if(!chosen)return;locked=true;beep('tick');phase='picked';render();
+ delayed(()=>{phase='revealed';beep('tick');render();delayed(()=>{m=assess(side==='top'?matchup(chosen,cpuChoice):matchup(cpuChoice,chosen));phase='announce';render();window.scrollTo(0,0);beep('cut');delayed(()=>{phase='quality';render();beep('cut');delayed(()=>spin(0,firstReel(m)),900)},570)},420)},420)
+}
+function spin(n,entries){stageNum=n;strip=entries;offset=Math.floor(Math.random()*strip.length);phase='spin';render();window.scrollTo(0,0);spinStart=performance.now();
+ let prev=-1;const speed=[110,94,82][n],pos=now=>(offset+(now-spinStart)/speed)%strip.length;
+ const draw=now=>{if(phase!=='spin')return;const p=pos(now),el=root.querySelector('#strip');if(el)el.style.transform='translateY('+(-((strip.length+p-1)*44))+'px)';const i=Math.floor(p);if(i!==prev){prev=i;beep('tick')}raf=requestAnimationFrame(draw)};draw(spinStart)
+}
+function stopReel(){
+ if(phase!=='spin')return;
+ const p=(offset+(performance.now()-spinStart)/[110,94,82][stageNum])%strip.length,idx=Math.round(p)%strip.length,z=strip[idx];
+ cancelAnimationFrame(raf);reels.push(z);phase='stopped';render();const el=root.querySelector('#strip');if(el)el.style.transform='translateY('+(-((strip.length+idx-1)*44))+'px)';beep('cut');
+ delayed(()=>{if(stageNum===0){lead=z.id;if(lead==='neutral'){end();return}spin(1,formReel(m,lead));return}if(stageNum===1){form=z.id;const next=nextReel(m,lead,form);if(next){spin(2,next);return}end();return}last=z.id;end()},650)
+}
+function end(){phase='result';const z=resolve(m,lead,form,last),before=state;state=apply(state,z,m);const prepped=['top','bottom'].filter(x=>(x==='top'?m.t:m.b).id==='prep');result={...z,text:z.text+(prepped.length?' '+prepped.map(who).join('と')+'は姿勢を整えた。':'')};reward=improvements(before,{...state,turn:state.turn+1}).sort((a,b)=>Number(b.x===side)-Number(a.x===side)||Number(!!b.unlocked)-Number(!!a.unlocked));if(!state.end&&state.turn>=turnLimit){state.end={winner:'neutral',title:'時間切れ'};result={...z,title:'12ターン終了',text:z.title+'。決着には至らなかった。'}}if(state.end)bgmStop(true);render();window.scrollTo(0,0);beep(z.side===side||z.side==='both'?'success':z.side==='neutral'?'tick':'bad')}
+setup();
+
+})();</script></body></html>
