@@ -252,7 +252,7 @@ function deal(side,rng=Math.random){return shuffle(DECK[side],rng).slice(0,5)}
 function matchup(t,b){
  let x=t.p,y=b.p,independent=false,force=null,reason='互いの狙いがぶつかる';
  const sleeve=['gripR','gripL'].includes(b.id);
- if(t.id==='block'){if(b.id==='bu'){x=10;y=0;force='top';reason='脇差しを読んでブロック'}else{x=0;force='bottom';reason='ブロックの狙いが外れた'}}
+ if(t.id==='block'){if(b.id==='bu'){x=10;y=0;force='top';reason='脇差しを読んでブロック'}else{x=0;force='bottom';if(b.id==='kimura')y=0;reason='ブロックの狙いが外れた'}}
  else if(b.id==='kimura'){if(t.id==='cf'){x-=3;y=10;reason='枕を取りに来た腕を捕らえる'}else{y=0;reason='キムラを狙う機会がない'}}
  else if(b.id==='jw'&&['hip','bs'].includes(t.id)){y=0;reason='お尻側の重心でスイープを防ぐ'}
  else if(b.id==='jw'&&['cf','flat','tu'].includes(t.id)){y+=3;reason='頭側に重心が移り、スイープの機会が生まれる'}
@@ -294,6 +294,7 @@ function formReel(m,lead,rng=Math.random){
   return weighted([[item('both','双方の技が成立','both'),a*b],[item('top','トップのみ成立','top'),a*(1-b)],[item('bottom','ボトムのみ成立','bottom'),(1-a)*b],[item('none','双方とも不成立'),(1-a)*(1-b)]],rng);
  }
  const v=lead==='top'?m.x:m.y;
+ if(v===0)return weighted([[item('fail','成立の機会なし'),1]],rng);
  return weighted([[item('solid','形ができた',lead),v+2],[item('partial','あと一歩'),Math.max(2,7-v*.45)],[item('fail','阻まれた'),Math.max(1,8-v)]],rng);
 }
 function nextReel(m,lead,form,rng=Math.random){
@@ -340,7 +341,7 @@ function enemyCards(){return enemyHand.map(c=>{let state=phase==='revealed'?(c.i
 function face(c,x){return '<div class="face '+x+'"><small>'+who(x)+(side===x?' · あなた':' · CPU')+'</small><strong>'+c.n+'</strong><small>カード力 '+c.p+'</small></div>'}
 function duel(){return '<div class="duel">'+face(m.t,'top')+'<div class="vs">VS</div>'+face(m.b,'bottom')+'</div>'}
 const stageNames=['主導権','技の成立度','その後の展開'];
-function history(){return '<div class="history">'+stageNames.map((n,i)=>'<div><small>'+n+'</small><b class="'+(reels[i]?.cls||'neutral')+'">'+(reels[i]?.label||(i===2&&phase==='result'?'不要':'—'))+'</b></div>').join('')+'</div>'}
+function history(){return '<div class="history">'+stageNames.map((n,i)=>'<div><small>'+n+'</small><b class="'+(reels[i]?.cls||'neutral')+'">'+(reels[i]?.label||(phase==='result'?'不要':'—'))+'</b></div>').join('')+'</div>'}
 function qualityTitle(){return m.grade==='top'?'トップ優勢':m.grade==='bottom'?'ボトム優勢':m.grade==='both'?'双方に攻める余地':'互角の攻防'}
 function stageUI(){
  if(phase==='announce')return '<section class="stage cutin"><div class="impact">いくぞ！</div><p>両者の狙いがぶつかる</p></section>';
