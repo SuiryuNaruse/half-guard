@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111821">
+<title>HALF GUARD｜FIRST MATCH</title>
+<style>
+:root{color-scheme:dark;--bg:#111821;--panel:#202c38;--line:#526170;--cream:#eee8d8;--blue:#8fc5f1;--gold:#e7c46e;--red:#e49a8d;--muted:#aab6c3}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f1f3f5;font:14px system-ui,-apple-system,sans-serif}main{max-width:620px;min-height:100dvh;margin:auto;padding:14px 14px calc(22px + env(safe-area-inset-bottom))}button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;border:1px solid var(--line);border-radius:5px;background:#263543;padding:11px}button:disabled{opacity:.45;cursor:default}.eyebrow{font-size:10px;letter-spacing:.12em;color:var(--muted)}.topline{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:9px}.logo{font-weight:950;font-style:italic;font-size:23px;letter-spacing:-.06em}.version{font-size:10px;color:var(--muted)}h1,h2,p{margin:0}h1{font-size:22px;line-height:1.2}h2{font-size:16px}.muted{color:var(--muted);font-size:12px;line-height:1.5}.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px}.hero{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}.fighter{background:#202c38;border:1px solid var(--line);padding:10px;border-radius:5px;min-width:0}.fighter canvas{width:100%;height:110px;image-rendering:pixelated;display:block;background:#18232e}.fighter strong{display:block;margin-top:6px}.fighter small{color:var(--muted);font-size:10px}.versus{text-align:center;color:var(--gold);font-weight:900;font-style:italic;font-size:24px;margin:-4px 0 8px}.dialogue{border-left:3px solid var(--gold);background:#202c38;padding:12px;margin:12px 0;min-height:82px}.speaker{font-size:11px;color:var(--gold);font-weight:800;margin-bottom:5px}.line{font-size:15px;line-height:1.55}.primary{width:100%;background:var(--cream);color:#18222b;border:0;font-weight:850;font-size:16px;padding:14px;margin-top:10px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.stat{font-size:11px;color:var(--muted)}.bar{height:6px;background:#3a4652;border-radius:8px;overflow:hidden;margin-top:5px}.bar i{display:block;height:100%;background:var(--blue);width:100%;transition:width .25s}.arena{background:#1b2834;border:1px solid var(--line);border-radius:6px;overflow:hidden;margin:12px 0}.arena-head{display:flex;justify-content:space-between;padding:8px 10px;background:#263543;font-size:11px}.arena-art{display:block;width:100%;height:auto;image-rendering:pixelated;background:#1b2834}.commentary{padding:10px 12px;min-height:62px;line-height:1.5;border-top:1px solid var(--line)}.danger{color:var(--red);font-weight:850}.good{color:#a9d8bd;font-weight:850}.cards{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:9px 0}.card{min-height:88px;text-align:left;display:flex;gap:8px;align-items:center;background:#202c38}.card.selected{outline:2px solid var(--gold);background:#303b45}.power{font-size:24px;font-weight:900;color:var(--gold);min-width:27px;text-align:center}.card b{display:block;font-size:13px}.card small{display:block;color:var(--muted);font-size:10px;line-height:1.35;margin-top:4px}.slot{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}.reel{height:58px;display:grid;place-items:center;background:#111a23;border:2px solid var(--gold);border-radius:4px;font-size:28px;font-weight:950;font-variant-numeric:tabular-nums}.reel.spin{animation:bounce .11s linear infinite}@keyframes bounce{50%{transform:translateY(-3px);filter:brightness(1.5)}}.result{padding:12px;background:#202c38;border:1px solid var(--line);margin:10px 0;line-height:1.55}.result h2{color:var(--gold);margin-bottom:6px}.footer{display:flex;justify-content:space-between;align-items:center;margin-top:18px;color:var(--muted);font-size:10px}.hidden{display:none!important}.tag{display:inline-block;border:1px solid var(--line);padding:3px 6px;font-size:10px;color:var(--muted);border-radius:3px}@media(max-width:370px){main{padding:10px}.fighter canvas{height:88px}.card{padding:8px;gap:5px}.card small{font-size:9px}}
+</style>
+</head>
+<body><main>
+<header class="topline"><div class="logo">HALF GUARD</div><div class="version">CHARACTER MATCH PROTOTYPE / v0.1.5</div></header>
+<section id="intro">
+  <p class="eyebrow" style="margin-top:14px">FIRST MATCH</p><h1 style="margin-top:5px">ゴローとの初試合</h1>
+  <p class="muted" style="margin-top:6px">まずは一勝。話はそれからだ。</p>
+  <div class="hero">
+    <div class="fighter"><canvas id="playerPortrait" width="96" height="96"></canvas><strong>あなた</strong><small>バランス型｜粘り強い</small></div>
+    <div class="fighter"><canvas id="goroPortrait" width="96" height="96"></canvas><strong>ゴロー</strong><small>パワー型｜プレッシャー</small></div>
+  </div>
+  <div class="versus">VS</div>
+  <div class="dialogue"><div class="speaker">ゴロー</div><div class="line">「おいおい。お前が相手か？ 悪いことは言わねえ。今日は見学にしとけ。」</div></div>
+  <div class="dialogue"><div class="speaker">あなた</div><div class="line">「……やってみなきゃ分からないだろ。」</div></div>
+  <button class="primary" id="start">試合開始！</button>
+</section>
+<section id="game" class="hidden">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px"><div><p class="eyebrow">ROUND <span id="round">1</span></p><h1>ハーフガード</h1></div><span class="tag" id="mood">ゴロー：攻め気</span></div>
+  <div class="stats">
+    <div class="stat">あなた｜スタミナ <b id="youStam">100</b><div class="bar"><i id="youBar"></i></div></div>
+    <div class="stat">ゴロー｜スタミナ <b id="cpuStam">100</b><div class="bar"><i id="cpuBar"></i></div></div>
+  </div>
+  <div class="arena"><div class="arena-head"><b>YOU：BOTTOM</b><b>GORO：TOP</b></div><canvas id="fightArt" class="arena-art" width="320" height="150"></canvas><div class="commentary" id="sceneText"><span class="danger">ピンチ！</span> ゴローが体重をかけてきた！</div></div>
+  <p class="eyebrow">YOUR HAND｜行動を選べ</p>
+  <div class="cards" id="cards">
+    <button class="card selected" data-id="under"><span class="power">8</span><span><b>脇差し</b><small>懐に腕を差し込む。反撃の起点を作る。</small></span></button>
+    <button class="card" data-id="frame"><span class="power">6</span><span><b>フレーム</b><small>相手を押し返し、押さえ込みを防ぐ。</small></span></button>
+    <button class="card" data-id="shrimp"><span class="power">5</span><span><b>エビ</b><small>腰を引いて空間を作る。</small></span></button>
+    <button class="card" data-id="wait"><span class="power">3</span><span><b>じっと耐える</b><small>体力を温存する。相手の攻勢は続く。</small></span></button>
+  </div>
+  <button class="primary" id="commit">決めた！</button>
+  <section id="reveal" class="hidden">
+    <p class="eyebrow">CLASH！</p><h2 id="clashTitle">勝負！</h2>
+    <div class="slot"><div class="reel" id="r1">?</div><div class="reel" id="r2">?</div><div class="reel" id="r3">?</div></div>
+    <p class="muted" id="slotCaption">3つの結果がそろうまで見届けろ！</p>
+    <div class="result hidden" id="result"></div>
+    <button class="primary hidden" id="next">次の攻防へ</button>
+  </section>
+  <div class="footer"><span>試作：判定・数値は仮設定</span><button id="restart">最初から</button></div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function pixelPortrait(canvas,kind){const c=canvas.getContext('2d');c.imageSmoothingEnabled=false;c.fillStyle=kind==='goro'?'#243544':'#1d3448';c.fillRect(0,0,96,96);const px=(x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(x,y,w,h)};const gi=kind==='goro'?'#eee9dc':'#3474c5',skin='#d7a27d',hair=kind==='goro'?'#292522':'#3b3029';px(24,58,48,34,gi);px(31,29,34,35,skin);px(27,25,42,12,hair);px(25,32,8,17,hair);px(63,32,8,17,hair);px(37,43,6,4,'#211f20');px(54,43,6,4,'#211f20');px(42,55,14,3,'#6f3933');px(35,62,26,5,gi);px(42,68,12,4,kind==='goro'?'#292f36':'#eee9dc');if(kind==='goro'){px(20,55,56,10,'#c6c0b3');px(20,53,8,13,skin);px(68,53,8,13,skin)}else{px(18,57,14,20,gi);px(64,57,14,20,gi)}}
+pixelPortrait($('playerPortrait'),'player');pixelPortrait($('goroPortrait'),'goro');
+function drawFight(){const c=$('fightArt').getContext('2d');c.imageSmoothingEnabled=false;c.fillStyle='#1b2834';c.fillRect(0,0,320,150);c.fillStyle='#2b3945';c.fillRect(0,110,320,40);c.fillStyle='#43515c';c.fillRect(0,109,320,2);function fighter(x,y,color,top){c.fillStyle=color;c.fillRect(x,y+26,48,27);c.fillRect(x+8,y+12,31,20);c.fillStyle='#d7a27d';c.fillRect(x+15,y,20,17);c.fillStyle='#272522';c.fillRect(x+13,y-2,24,7);c.fillStyle=color;c.fillRect(x-2,y+47,18,35);c.fillRect(x+30,y+47,18,35);c.fillStyle='#d7a27d';c.fillRect(x+44,y+23,24,8);c.fillRect(x-13,y+30,24,8);if(top){c.fillStyle='#d7a27d';c.fillRect(x+8,y+42,18,8)}}fighter(93,49,'#eee9dc',true);fighter(164,65,'#3474c5',false);c.fillStyle='#e7c46e';c.font='bold 10px system-ui';c.fillText('GORO',94,18);c.fillStyle='#8fc5f1';c.fillText('YOU',175,36)}
+drawFight();
+let selected='under',you=100,cpu=100,round=1,lastOutcome='';
+const hand=[['under','脇差し',8],['frame','フレーム',6],['shrimp','エビ',5],['wait','じっと耐える',3]];
+$('start').onclick=()=>{$('intro').classList.add('hidden');$('game').classList.remove('hidden');};
+$('cards').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b||!$('reveal').classList.contains('hidden'))return;selected=b.dataset.id;document.querySelectorAll('.card').forEach(x=>x.classList.toggle('selected',x===b));});
+function updateStats(){$('youStam').textContent=you;$('cpuStam').textContent=cpu;$('youBar').style.width=you+'%';$('cpuBar').style.width=cpu+'%';}
+$('commit').onclick=()=>{if(!$('reveal').classList.contains('hidden'))return;$('commit').disabled=true;$('reveal').classList.remove('hidden');$('result').classList.add('hidden');$('next').classList.add('hidden');$('clashTitle').textContent='勝負！';$('slotCaption').textContent='ゴローの動きを読めるか？';const reels=[$('r1'),$('r2'),$('r3')];reels.forEach(x=>{x.classList.add('spin');x.textContent='?'});const vals=[1,2,3].map(()=>Math.floor(Math.random()*9)+1);let i=0;function stop(){reels[i].classList.remove('spin');reels[i].textContent=vals[i];i++;if(i<3)setTimeout(stop,420);else resolve(vals)}setTimeout(stop,420);};
+function resolve(vals){const score=vals.reduce((a,b)=>a+b,0);let title='',body='',success=false;const roll=score>=16;switch(selected){case'under':success=roll;title=success?'脇差しが入った！':'ゴローが腕を封じた！';body=success?'あなたは相手の懐に潜り込んだ。ドッグファイトのチャンスだ！':'ゴローが腕を制御。反撃の芽を摘まれてしまった。';cpu-=success?14:5;you-=success?3:12;break;case'frame':success=score>=13;title=success?'押し返した！':'押し負けた！';body=success?'胸の圧力を止めた。まだハーフガードを維持している。':'ゴローの体重がのしかかる。押さえ込みが進んだ！';cpu-=success?5:2;you-=success?5:13;break;case'shrimp':success=score>=19;title=success?'腰が抜けた！':'逃げ道を塞がれた！';body=success?'身体をずらして空間を作った。足を戻すチャンス！':'ゴローが先回りして腰を止めた。苦しい展開だ。';cpu-=success?8:0;you-=success?4:11;break;case'wait':success=true;title='体力を温存した';body='ゴローの攻勢は続く。それでも、あなたは次の機会を待つ。';you=Math.min(100,you+9);cpu-=3;break;}you=Math.max(0,you);cpu=Math.max(0,cpu);lastOutcome=success?'success':'fail';$('clashTitle').textContent=title;$('slotCaption').textContent='スロット合計 '+score+' ／ '+(success?'読みが当たった！':'ゴローに読まれた！');$('result').innerHTML='<h2>'+title+'</h2><p>'+body+'</p><p class="muted" style="margin-top:7px">'+(success?'ゴロー「ちっ、やるじゃねえか。」':'ゴロー「どうした？ もう終わりか？」')+'</p>';$('result').classList.remove('hidden');$('next').classList.remove('hidden');updateStats();}
+$('next').onclick=()=>{round++;$('round').textContent=round;$('reveal').classList.add('hidden');$('commit').disabled=false;if(you<=0||cpu<=0||round>5){$('sceneText').innerHTML=you<=0?'<span class="danger">試合終了。</span> ゴローに押し切られてしまった。':'<span class="good">試合終了。</span> ここまでの攻防は終了。';$('commit').disabled=true;$('next').textContent='もう一度遊ぶ';$('next').onclick=()=>location.reload();$('next').classList.remove('hidden');return;}if(lastOutcome==='success'&&selected==='under'){$('sceneText').innerHTML='<span class="good">チャンス！</span> ドッグファイトに持ち込んだ。ゴローが少し焦っている！';$('mood').textContent='ゴロー：警戒中';}else if(lastOutcome==='fail'){$('sceneText').innerHTML='<span class="danger">ピンチ！</span> ゴロー「その程度か？ もっと来いよ！」';$('mood').textContent='ゴロー：攻め気';}else{$('sceneText').textContent='互いに距離を探っている。次の一手を選べ！';}$('commit').scrollIntoView({behavior:'smooth',block:'center'});};
+$('restart').onclick=()=>location.reload();
+</script></body></html>
