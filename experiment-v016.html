@@ -92,10 +92,9 @@ $('commit').onclick=()=>{
  if(!$('reveal').classList.contains('hidden'))return;
  $('commit').disabled=true;$('reveal').classList.remove('hidden');$('result').classList.add('hidden');$('next').classList.add('hidden');$('clashTitle').textContent='勝負！';
  const cardPower=hand.find(x=>x[0]===selected)[2],intent=currentIntent(),read=(counters[intent.id]||[]).includes(selected);
- const vals=[Math.floor(Math.random()*9)+1,Math.floor(Math.random()*9)+1,Math.floor(Math.random()*9)+1];
- const slotTotal=vals.reduce((a,b)=>a+b,0),slotBonus=Math.round((slotTotal-15)/2),readBonus=read?7:0;
+ const readBonus=read?7:0;
  const enemyScore=intent.power+(Math.floor(Math.random()*5)-2);
- window.hgEdge=cardPower+slotBonus+readBonus-enemyScore;
+ window.hgEdge=cardPower+readBonus-enemyScore;
  slotStage=0;slotResults=[];$('slotCaption').textContent='相手の狙いを読めているか。3つの判定を止めろ。';
  ['hist1','hist2','hist3'].forEach(id=>$(id).textContent='—');
  spinStage();
