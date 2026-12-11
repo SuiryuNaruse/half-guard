@@ -63,7 +63,9 @@ function drawFight(){const c=$('fightArt').getContext('2d');c.imageSmoothingEnab
 drawFight();
 let selected='under',you=100,cpu=100,round=1,lastOutcome='',lastIntent='pressure',lastRead=false,slotStage=0,slotTicker=null,slotIndex=0,slotResults=[];
 const intents=[{id:'pressure',name:'プレッシャー',hint:'腰を落として、体重をかけてきた。',power:9},{id:'crossface',name:'クロスフェイス',hint:'肩を押し込み、顔の向きを変えようとしている。',power:8},{id:'pass',name:'パスの準備',hint:'足を抜いて横に回ろうとしている。',power:8},{id:'pressure',name:'プレッシャー',hint:'再び体重をかけてきた。',power:10},{id:'fake',name:'フェイント',hint:'一度動きを止め、こちらの反応をうかがっている。',power:9}];
-const counters={pressure:['under','frame'],crossface:['frame'],pass:['shrimp'],fake:['under','shrimp']};\nfunction currentIntent(){return intents[Math.min(round-1,intents.length-1)]}\nfunction showIntent(){const z=currentIntent();lastIntent=z.id;$('sceneText').innerHTML='<b>ゴローの狙い：'+z.name+'</b><br>'+z.hint+' <span class="muted">どう切り返す？</span>';}
+const counters={pressure:['under','frame'],crossface:['frame'],pass:['shrimp'],fake:['under','shrimp']};
+function currentIntent(){return intents[Math.min(round-1,intents.length-1)]}
+function showIntent(){const z=currentIntent();lastIntent=z.id;$('sceneText').innerHTML='<b>ゴローの狙い：'+z.name+'</b><br>'+z.hint+' <span class="muted">どう切り返す？</span>';}
 const hand=[['under','脇差し',8],['frame','フレーム',6],['shrimp','エビ',5],['wait','じっと耐える',3]];
 $('start').onclick=()=>{$('intro').classList.add('hidden');$('game').classList.remove('hidden');showIntent();};
 $('cards').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b||!$('reveal').classList.contains('hidden'))return;selected=b.dataset.id;document.querySelectorAll('.card').forEach(x=>x.classList.toggle('selected',x===b));});
